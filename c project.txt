@@ -1,4 +1,5 @@
-amayaaaaaa#include <stdio.h>
+
+#include <stdio.h>
 
 #define MAX 50
 #define RATE 50
@@ -43,4 +44,60 @@ int main()
                 {
                     printf("Array is full!\n");
                 }
+                break;case 2:
+                if (n == 0)
+                {
+                    printf("No residents found!\n");
+                }
+                else
+                {
+                    printf("\n--- MESS BILLS ---\n");
+
+                    for (i = 0; i < n; i++)
+                    {
+                        bill[i] = meals[i] * RATE;
+
+                        printf("S.No: %d\n", i + 1);
+                        printf("Name: %s\n", name[i]);
+                        printf("Room: %d\n", room[i]);
+                        printf("Meals: %d\n", meals[i]);
+                        printf("Bill: Rs.%d\n", bill[i]);
+                        printf("--------------------\n");
+                    }
+                }
                 break;
+
+            case 3:
+                if (n == 0)
+                {
+                    printf("No residents found!\n");
+                }
+                else
+                {
+                    printf("\n--- RESIDENT DETAILS ---\n");printf("S.No  Name  Room  Meals  Bill\n");
+
+                    for (i = 0; i < n; i++)
+                    {
+                        bill[i] = meals[i] * RATE;
+
+                        printf("%d  %s  %d  %d  %d\n",
+                               i + 1,
+                               name[i],
+                               room[i],
+                               meals[i],
+                               bill[i]);
+                    }
+                }
+                break;
+
+            case 4:
+                printf("Exiting program...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
