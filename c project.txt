@@ -1,0 +1,46 @@
+amayaaaaaa#include <stdio.h>
+
+#define MAX 50
+#define RATE 50
+
+int main()
+{
+    char name[MAX][30];
+    int room[MAX], meals[MAX];
+    int bill[MAX];
+    int n = 0, choice, i;
+
+    while (1)
+    {
+        printf("\n--- HOSTEL MESS BILL SYSTEM ---\n");
+        printf("1. Add Resident\n");
+        printf("2. Calculate Bills\n");
+        printf("3. View All Residents\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (n < MAX)
+                {
+                    printf("Enter resident name: ");
+                    scanf("%s", name[n]);
+
+                    printf("Enter room number: ");
+                    scanf("%d", &room[n]);
+
+                    printf("Enter meals taken: ");
+                    scanf("%d", &meals[n]);
+
+                    bill[n] = meals[n] * RATE;
+                    n++;
+
+                    printf("Resident added successfully!\n");
+                }
+                else
+                {
+                    printf("Array is full!\n");
+                }
+                break;
